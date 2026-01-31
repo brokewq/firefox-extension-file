@@ -1,0 +1,125 @@
+/* ========================================================= */
+/*  PART 1: HIDE TOP TABS & FIX MAC TRAFFIC LIGHTS           */
+/* ========================================================= */
+
+#TabsToolbar {
+  visibility: collapse !important;
+}
+
+/* Fix Mac "Traffic Light" Buttons */
+#TabsToolbar .titlebar-buttonbox-container {
+  visibility: visible !important;
+  position: absolute !important;
+  display: block !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 9999 !important;
+}
+
+/* Address Bar Spacing */
+#nav-bar {
+  margin-top: -5px !important;
+  padding-left: 85px !important;
+  padding-right: 0px !important;
+}
+
+/* ========================================================= */
+/*  PART 2: SIDEBERRY & AI CHAT (RIGHT SIDE DRAWER)          */
+/* ========================================================= */
+
+/* 1. HIDE SPLITTER (The resize line) */
+#sidebar-splitter {
+  display: none !important;
+}
+
+/* 2. RESTORE THE HEADER (So you can switch back to Tabs!) */
+#sidebar-header {
+  /* We allow the header to exist so you can use the dropdown */
+  display: flex !important;
+
+  /* We fade it out when collapsed, and show it when hovered */
+  opacity: 0 !important;
+  transition: opacity 0.2s ease-in-out !important;
+
+  /* Style clean-up */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  height: 38px !important;
+}
+
+/* 3. THE SIDEBAR CONTAINER */
+/* 3. THE SIDEBAR CONTAINER */
+#sidebar-box {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  height: 100vh !important;
+
+  /* Restore Layout - overridden by hide rules below */
+  display: flex !important;
+
+  overflow: hidden !important;
+  z-index: 5 !important;
+  background-color: var(--toolbar-bgcolor) !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.3) !important;
+
+  transition: width 0.2s ease-in-out !important;
+  will-change: width;
+
+  /* DEFAULT: COLLAPSED (For Sidebery / Navigation) */
+  min-width: 5px !important;
+  width: 5px !important;
+}
+
+/* HIDE CLOSE BUTTON for Default Sidebar (Sidebery) to prevent closing */
+#sidebar-box:not([sidebarcommand="viewGenaiChatSidebar"]) #sidebar-close {
+  display: none !important;
+}
+
+/* STRICT HIDDEN RULE: Handle only 'hidden' attributes */
+#sidebar-box[hidden="true"],
+#sidebar-box[hidden] {
+  display: none !important;
+  min-width: 0px !important;
+  width: 0px !important;
+  opacity: 0 !important;
+  visibility: collapse !important;
+  pointer-events: none !important;
+}
+
+/* EXCEPTION: AI CHAT (Pinned & Expanded) */
+/* We target the specific ID found: viewGenaiChatSidebar */
+#sidebar-box[sidebarcommand="viewGenaiChatSidebar"] {
+  min-width: 350px !important;
+  width: 350px !important;
+}
+
+/* Ensure Header is always visible for AI Chat so you can close it */
+#sidebar-box[sidebarcommand="viewGenaiChatSidebar"] #sidebar-header {
+  opacity: 1 !important;
+}
+
+/* 4. HOVER STATE (Expand Default Sidebar) */
+/* Only expand on hover if it's NOT the AI chat (prevent jitter if overlaps) */
+#sidebar-box:not([sidebarcommand="viewGenaiChatSidebar"]):hover,
+#sidebar-box:not([sidebarcommand="viewGenaiChatSidebar"]):focus-within {
+  width: 350px !important;
+  min-width: 350px !important;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Show header on hover for default sidebars */
+#sidebar-box:not([sidebarcommand="viewGenaiChatSidebar"]):hover #sidebar-header {
+  opacity: 1 !important;
+}
+
+
+
+
+
+/* 5. WEBSITE CONTENT (Full Screen) */
+#appcontent,
+#tabbrowser-tabbox {
+  margin-right: 0px !important;
+  margin-left: 0px !important;
+}
